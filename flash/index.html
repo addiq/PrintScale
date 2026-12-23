@@ -1,37 +1,89 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrintScale – instalacja firmware</title>
+<title>PrintScale – firmware installation</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
   .card { border: 1px solid #ccc; border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
   .muted { color: #666; font-size: 0.9em; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lang { display: flex; gap: 4px; }
+  .lang button { font: inherit; padding: 4px 10px; border: 1px solid #999; border-radius: 6px;
+                 background: transparent; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+  /* jeden język naraz – klasa na <html> */
+  html.en [data-l="pl"], html.pl [data-l="en"] { display: none; }
 </style>
+<script>
+  /* Język: zapamiętany wybór, inaczej język przeglądarki (polski => PL, reszta => EN). */
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem("ps-lang"); } catch (e) {}
+    if (l !== "pl" && l !== "en") {
+      var langs = navigator.languages || [navigator.language || "en"];
+      l = langs.some(function (x) { return /^pl\b/i.test(x); }) ? "pl" : "en";
+    }
+    document.documentElement.className = l;
+    document.documentElement.lang = l;
+  })();
+  function setLang(l) {
+    document.documentElement.className = l;
+    document.documentElement.lang = l;
+    document.title = l === "pl" ? "PrintScale – instalacja firmware" : "PrintScale – firmware installation";
+    try { localStorage.setItem("ps-lang", l); } catch (e) {}
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.set === l ? "true" : "false");
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    setLang(document.documentElement.className);
+  });
+</script>
 </head>
 <body>
-<h1>PrintScale 1.0.2</h1>
-<p>Pierwsze wgranie firmware przez przeglądarkę (Chrome lub Edge na komputerze).
+<header>
+  <h1>PrintScale 1.0.2</h1>
+  <div class="lang" role="group" aria-label="Language / Język">
+    <button type="button" data-set="pl" onclick="setLang('pl')">PL</button>
+    <button type="button" data-set="en" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<p data-l="en">First firmware installation from the browser (on a computer, e.g. Chrome or Edge).
+Later versions install themselves: Settings → Update.</p>
+<p data-l="pl">Pierwsze wgranie firmware przez przeglądarkę (na komputerze, np. Chrome lub Edge).
 Kolejne wersje instalują się już same: Ustawienia → Aktualizacja.</p>
 
 <div class="card">
-  <h2>1. Hub (ESP32)</h2>
-  <p>Podłącz hub kablem USB i kliknij:</p>
+  <h2 data-l="en">1. Hub (ESP32)</h2>
+  <h2 data-l="pl">1. Hub (ESP32)</h2>
+  <p data-l="en">Connect the hub with a USB cable and click:</p>
+  <p data-l="pl">Podłącz hub kablem USB i kliknij:</p>
   <esp-web-install-button manifest="manifest-hub.json"></esp-web-install-button>
 </div>
 
 <div class="card">
-  <h2>2. Wyświetlacz (ESP32-S3)</h2>
-  <p>Podłącz wyświetlacz kablem USB i kliknij:</p>
+  <h2 data-l="en">2. Display (ESP32-S3)</h2>
+  <h2 data-l="pl">2. Wyświetlacz (ESP32-S3)</h2>
+  <p data-l="en">Connect the display with a USB cable and click:</p>
+  <p data-l="pl">Podłącz wyświetlacz kablem USB i kliknij:</p>
   <esp-web-install-button manifest="manifest-display.json"></esp-web-install-button>
 </div>
 
-<p class="muted">Przy pierwszej instalacji zaznacz „Erase device”. Jeśli port się nie
-pojawia: na Windows zainstaluj sterownik CH340/CP210x; płytkę można wprowadzić w tryb
-wgrywania, trzymając BOOT i naciskając RESET.</p>
-<p class="muted">Created by Colorful3DWorld (c) 2026 · Instagram @colorful3dworld ·
+<p class="muted" data-l="en">On the first installation tick "Erase device". If the port does not
+show up: on Windows install the CH340/CP210x driver; you can also put the board into download
+mode by holding BOOT and pressing RESET. After installation the first screen of the scale has
+a Polski / English button.</p>
+<p class="muted" data-l="pl">Przy pierwszej instalacji zaznacz „Erase device”. Jeśli port się nie
+pojawia: na Windows zainstaluj sterownik CH340/CP210x; płytkę można też wprowadzić w tryb
+wgrywania, trzymając BOOT i naciskając RESET. Po instalacji na pierwszym ekranie wagi jest
+przycisk Polski / English.</p>
+<p class="muted">Created by Colorful3DWorld (c) 2026 ·
+<a href="https://colorful3dworld.web.app">colorful3dworld.web.app</a> ·
+Instagram <a href="https://www.instagram.com/colorful3dworld/">@colorful3dworld</a> ·
 colorful3dworld@gmail.com</p>
 </body>
 </html>
