@@ -1,0 +1,33 @@
+PrintScale Firmware License
+Copyright (c) 2026 Colorful3DWorld (colorful3dworld@gmail.com). All rights reserved.
+
+This repository contains compiled firmware ("the Firmware") for the PrintScale
+filament spool scale, together with documentation. The source code is not
+published.
+
+1. Permission. You may download, install and use the Firmware free of charge on
+   devices you own, for personal and non-commercial purposes, including updating
+   it through the built-in update function.
+
+2. Restrictions. Without prior written permission of the author you may not:
+   a) sell the Firmware, or devices with the Firmware installed, or offer it as
+      part of a paid product or service;
+   b) redistribute the Firmware files outside this repository (linking to this
+      repository is welcome);
+   c) modify, decompile, disassemble or reverse engineer the Firmware, except
+      where such restriction is not permitted by applicable law;
+   d) remove or change author information shown by the Firmware.
+
+3. Third-party components. The Firmware includes open-source components (among
+   others ESP-IDF, FreeRTOS, LVGL, mbedTLS) used under their own licenses. Their
+   license terms are not limited by this document.
+
+4. No warranty. The Firmware is provided "as is", without warranty of any kind.
+   The author is not liable for any damage, including damage to hardware, data
+   or printed material, resulting from its use. You use the device at your own
+   risk; it is not a legal-for-trade scale.
+
+5. Termination. This permission ends automatically if you break these terms.
+
+For commercial use or other questions: colorful3dworld@gmail.com
+Instagram: @colorful3dworld

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintScale – instalacja firmware</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+  .card { border: 1px solid #ccc; border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+  .muted { color: #666; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>PrintScale 1.0.2</h1>
+<p>Pierwsze wgranie firmware przez przeglądarkę (Chrome lub Edge na komputerze).
+Kolejne wersje instalują się już same: Ustawienia → Aktualizacja.</p>
+
+<div class="card">
+  <h2>1. Hub (ESP32)</h2>
+  <p>Podłącz hub kablem USB i kliknij:</p>
+  <esp-web-install-button manifest="manifest-hub.json"></esp-web-install-button>
+</div>
+
+<div class="card">
+  <h2>2. Wyświetlacz (ESP32-S3)</h2>
+  <p>Podłącz wyświetlacz kablem USB i kliknij:</p>
+  <esp-web-install-button manifest="manifest-display.json"></esp-web-install-button>
+</div>
+
+<p class="muted">Przy pierwszej instalacji zaznacz „Erase device”. Jeśli port się nie
+pojawia: na Windows zainstaluj sterownik CH340/CP210x; płytkę można wprowadzić w tryb
+wgrywania, trzymając BOOT i naciskając RESET.</p>
+<p class="muted">Created by Colorful3DWorld (c) 2026 · Instagram @colorful3dworld ·
+colorful3dworld@gmail.com</p>
+</body>
+</html>

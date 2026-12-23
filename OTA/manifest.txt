@@ -1,0 +1,6 @@
+# PrintScale / printcalc-scale – manifest aktualizacji (public)
+display_version=1.0.2
+display_url=printscale-display-public-1.0.2.bin
+hub_version=1.0.2
+hub_url=printscale-hub-1.0.2.bin
+hub_sha256=368a3481c9a77c49b9402fad16f6aab01fc68310ae45466fbec0a3e4ed6bf8c6

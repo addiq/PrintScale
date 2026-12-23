@@ -1,0 +1,16 @@
+{
+  "name": "PrintScale – wyświetlacz",
+  "version": "1.0.2",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "printscale-display-public-1.0.2-full.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
