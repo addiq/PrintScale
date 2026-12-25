@@ -19,6 +19,9 @@ Current version: **1.0.2** · [English](#english) · [Polski](#polski)
 - history of the last 20 weighings, clock, light/dark theme, English and Polish UI,
 - Wi-Fi updates for the display and the hub, checked automatically once a week.
 
+### Manual
+[User manual (PDF, English)](docs/PrintScale-manual-EN-v2.pdf)
+
 ### Hardware
 | Module | Part |
 |---|---|
@@ -81,6 +84,9 @@ repository or modification of the firmware. See [LICENSE](LICENSE).
   temperatury, zużycie),
 - historia ostatnich 20 ważeń, zegar, motyw jasny/ciemny, interfejs po polsku i angielsku,
 - aktualizacje przez Wi-Fi (wyświetlacz i hub), sprawdzane automatycznie raz w tygodniu.
+
+### Instrukcja
+[Instrukcja użytkownika (PDF, polski)](docs/PrintScale-instrukcja-PL-v2.pdf)
 
 ### Sprzęt
 | Moduł | Element |
