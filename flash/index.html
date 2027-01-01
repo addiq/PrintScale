@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="en" data-base="../" data-title-pl="PrintScale – instalacja firmware" data-title-en="PrintScale – firmware installation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintScale – firmware installation</title>
+<meta name="theme-color" content="#232321">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script>if (!("serial" in navigator)) document.documentElement.classList.add("no-serial");</script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="32" height="32">PrintScale</a>
+    <div class="nav-links">
+      <a href="../#features"><span data-l="en">Features</span><span data-l="pl">Funkcje</span></a>
+      <a href="../#hardware"><span data-l="en">Hardware</span><span data-l="pl">Sprzęt</span></a>
+      <a href="../#docs"><span data-l="en">Docs</span><span data-l="pl">Dokumenty</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Język">
+      <button type="button" data-set="pl" onclick="setLang('pl')">PL</button>
+      <button type="button" data-set="en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero install-hero">
+  <div class="wrap">
+    <span class="eyebrow">Firmware <span data-site="version">1.1.3</span></span>
+    <h1 data-l="en">Install PrintScale</h1>
+    <h1 data-l="pl">Instalacja PrintScale</h1>
+    <p class="lead" data-l="en">First firmware installation from the browser, on a computer with Chrome or Edge. Later versions install themselves: Settings → Update.</p>
+    <p class="lead" data-l="pl">Pierwsze wgranie firmware przez przeglądarkę, na komputerze z Chrome lub Edge. Kolejne wersje instalują się już same: Ustawienia → Aktualizacja.</p>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:88px">
+  <div class="boards">
+    <div class="card board">
+      <div class="num">1</div>
+      <h2>Hub</h2>
+      <span class="chip">WEMOS LOLIN32 Lite · ESP32</span>
+      <p data-l="en">Connect the hub with a USB cable and click the button. Tick "Erase device" on the first installation.</p>
+      <p data-l="pl">Podłącz hub kablem USB i kliknij przycisk. Przy pierwszej instalacji zaznacz „Erase device”.</p>
+      <esp-web-install-button manifest="manifest-hub.json">
+        <button slot="activate" class="btn btn-primary" type="button"><span data-l="en">Install hub</span><span data-l="pl">Zainstaluj hub</span></button>
+        <span slot="unsupported"></span>
+        <span slot="not-allowed"></span>
+      </esp-web-install-button>
+    </div>
+    <div class="card board">
+      <div class="num">2</div>
+      <h2 data-l="en">Display</h2><h2 data-l="pl">Wyświetlacz</h2>
+      <span class="chip">VIEWE UEDX80480050E-WB-A · ESP32-S3</span>
+      <p data-l="en">Disconnect the hub, connect the display and click the button. Tick "Erase device" here too.</p>
+      <p data-l="pl">Odłącz hub, podłącz wyświetlacz i kliknij przycisk. Tu też zaznacz „Erase device”.</p>
+      <esp-web-install-button manifest="manifest-display.json">
+        <button slot="activate" class="btn btn-primary" type="button"><span data-l="en">Install display</span><span data-l="pl">Zainstaluj wyświetlacz</span></button>
+        <span slot="unsupported"></span>
+        <span slot="not-allowed"></span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <div class="unsupported">
+    <span data-l="en">This browser cannot talk to USB devices. Open this page on a computer in Chrome or Edge.</span>
+    <span data-l="pl">Ta przeglądarka nie obsługuje połączenia z urządzeniami USB. Otwórz tę stronę na komputerze w Chrome lub Edge.</span>
+  </div>
+
+  <div class="card tips">
+    <h3 data-l="en">If something does not work</h3><h3 data-l="pl">Gdy coś nie działa</h3>
+    <ul data-l="en">
+      <li><b>The port does not show up:</b> on Windows install the CH340/CP210x driver.</li>
+      <li><b>Installation stops:</b> put the board into download mode – hold BOOT and press RESET, then try again.</li>
+      <li><b>After installation:</b> the first screen of the scale has a Polski / English button, then the calibration wizard starts.</li>
+    </ul>
+    <ul data-l="pl">
+      <li><b>Port się nie pojawia:</b> na Windows zainstaluj sterownik CH340/CP210x.</li>
+      <li><b>Instalacja się przerywa:</b> wprowadź płytkę w tryb wgrywania – trzymając BOOT naciśnij RESET – i spróbuj ponownie.</li>
+      <li><b>Po instalacji:</b> na pierwszym ekranie wagi jest przycisk Polski / English, potem rusza kreator kalibracji.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Created by <b style="color:#fff">Colorful3DWorld</b> © 2026</div>
+    <div class="links">
+      <a href="https://colorful3dworld.web.app">colorful3dworld.web.app</a>
+      <a href="https://www.instagram.com/colorful3dworld/">Instagram @colorful3dworld</a>
+      <a href="mailto:colorful3dworld@gmail.com">colorful3dworld@gmail.com</a>
+      <a href="../license.html"><span data-l="en">License</span><span data-l="pl">Licencja</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

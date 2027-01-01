@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="en" data-title-pl="PrintScale – waga szpul filamentu z NFC" data-title-en="PrintScale – filament spool scale with NFC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintScale – filament spool scale with NFC</title>
+<meta name="description" content="PrintScale: filament spool scale with an NFC reader (OpenPrintTag) and a 5-inch touch screen. Free firmware, installed from the browser, updated over Wi-Fi.">
+<meta name="theme-color" content="#232321">
+<meta property="og:title" content="PrintScale – filament spool scale with NFC">
+<meta property="og:description" content="Net filament mass, OpenPrintTag NFC tags, 5-inch touch screen, Wi-Fi updates.">
+<meta property="og:image" content="https://addiq.github.io/PrintScale/assets/screens/en/04_scale.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="32" height="32">PrintScale</a>
+    <div class="nav-links">
+      <a href="#features"><span data-l="en">Features</span><span data-l="pl">Funkcje</span></a>
+      <a href="#hardware"><span data-l="en">Hardware</span><span data-l="pl">Sprzęt</span></a>
+      <a href="#install"><span data-l="en">Install</span><span data-l="pl">Instalacja</span></a>
+      <a href="#docs"><span data-l="en">Docs</span><span data-l="pl">Dokumenty</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Język">
+      <button type="button" data-set="pl" onclick="setLang('pl')">PL</button>
+      <button type="button" data-set="en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">
+        <span data-l="en">Firmware <span data-site="version">1.1.3</span> · free for personal use</span>
+        <span data-l="pl">Firmware <span data-site="version">1.1.3</span> · darmowe do użytku prywatnego</span>
+      </span>
+      <h1 data-l="en">Know exactly how much <em>filament</em> is left.</h1>
+      <h1 data-l="pl">Wiesz dokładnie, ile <em>filamentu</em> zostało.</h1>
+      <p class="lead" data-l="en">PrintScale is a spool scale with a 5″ touch screen and an NFC reader. Put a spool on it and it shows the net filament mass, reads the OpenPrintTag, writes the usage back to the tag and keeps your Spoolman inventory up to date.</p>
+      <p class="lead" data-l="pl">PrintScale to waga szpul z ekranem dotykowym 5″ i czytnikiem NFC. Kładziesz szpulę – waga pokazuje masę netto filamentu, czyta tag OpenPrintTag, zapisuje na nim zużycie i aktualizuje magazyn w Spoolmanie.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="flash/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+          <span data-l="en">Install from the browser</span><span data-l="pl">Zainstaluj z przeglądarki</span>
+        </a>
+        <a class="btn btn-ghost" href="#docs"><span data-l="en">Read the manual</span><span data-l="pl">Instrukcja</span></a>
+      </div>
+      <div class="meta">
+        <span>ESP32-S3 + ESP32</span>
+        <span>OpenPrintTag</span>
+        <span>Spoolman</span>
+        <span data-l="en">English &amp; Polish</span><span data-l="pl">Polski i angielski</span>
+        <span data-l="en">Wi-Fi updates</span><span data-l="pl">Aktualizacje przez Wi-Fi</span>
+      </div>
+    </div>
+    <div class="device">
+      <div class="device-frame">
+        <img data-l="en" src="assets/screens/en/04_scale.png" alt="Scale screen: net material 742.5 g, stable" width="800" height="480">
+        <img data-l="pl" src="assets/screens/pl/04_scale.png" alt="Ekran wagi: materiał netto 742,5 g, stabilny" width="800" height="480">
+      </div>
+      <div class="device-tag">
+        <i></i>
+        <div><span data-l="en">Tag read</span><span data-l="pl">Odczytano tag</span>
+          <small>Prusament PLA Lipstick Red</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-l="en">Features</div><div class="kicker" data-l="pl">Funkcje</div>
+      <h2 data-l="en">Everything a spool shelf needs</h2>
+      <h2 data-l="pl">Wszystko, czego potrzebuje półka ze szpulami</h2>
+      <p data-l="en">One device on the desk: weigh, read the tag, update it and keep a short history.</p>
+      <p data-l="pl">Jedno urządzenie na biurku: zważ, odczytaj tag, zaktualizuj go i miej pod ręką krótką historię.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5 21h14M7 21l1.5-9h7L17 21M4 9l8-3 8 3M4 9l-2 5a3 3 0 0 0 4 0L4 9zM20 9l-2 5a3 3 0 0 0 4 0l-2-5z"/></svg></div>
+        <h3 data-l="en">Net filament mass</h3><h3 data-l="pl">Masa netto filamentu</h3>
+        <p data-l="en">Empty-spool profiles and one-tap taring, so you see the filament itself, not the spool.</p>
+        <p data-l="pl">Profile pustych szpul i tarowanie jednym stuknięciem – widzisz sam filament, nie szpulę.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a8 8 0 0 1 0 7M9.5 6a12 12 0 0 1 0 12M13 4a16 16 0 0 1 0 16M17 2.5a19 19 0 0 1 0 19"/></svg></div>
+        <h3 data-l="en">OpenPrintTag NFC</h3><h3 data-l="pl">NFC OpenPrintTag</h3>
+        <p data-l="en">Reads and writes ISO 15693 tags: material, colour, temperatures and usage.</p>
+        <p data-l="pl">Odczyt i zapis tagów ISO 15693: materiał, kolor, temperatury i zużycie.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3 data-l="en">Weighing history</h3><h3 data-l="pl">Historia ważeń</h3>
+        <p data-l="en">The last 20 weighings with time, so you can see how a spool was used up.</p>
+        <p data-l="pl">Ostatnie 20 ważeń z godziną – widać, jak szpula się kończyła.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+        <h3 data-l="en">Updates over Wi-Fi</h3><h3 data-l="pl">Aktualizacje przez Wi-Fi</h3>
+        <p data-l="en">Checked automatically once a week. If a new version doesn't start, the scale goes back to the previous one.</p>
+        <p data-l="pl">Sprawdzane automatycznie raz w tygodniu. Jeśli nowa wersja nie ruszy, waga wraca do poprzedniej.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+        <h3 data-l="en">Guided calibration</h3><h3 data-l="pl">Kalibracja z kreatorem</h3>
+        <p data-l="en">On first start the wizard walks you through zero, a known weight and a check.</p>
+        <p data-l="pl">Przy pierwszym uruchomieniu kreator prowadzi przez zero, znany ciężarek i sprawdzenie.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
+        <h3 data-l="en">Light/dark, PL/EN</h3><h3 data-l="pl">Jasny/ciemny, PL/EN</h3>
+        <p data-l="en">Light and dark theme, clock on the top bar, English and Polish interface.</p>
+        <p data-l="pl">Motyw jasny i ciemny, zegar na górnym pasku, interfejs po polsku i angielsku.</p>
+      </div>
+      <div class="card reveal wide">
+        <div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3 data-l="en">Spoolman integration <small>new in 1.1</small></h3><h3 data-l="pl">Współpraca ze Spoolmanem <small>nowość w 1.1</small></h3>
+        <p data-l="en">Press SAVE and the remaining filament goes to your own <a href="https://github.com/Donkie/Spoolman">Spoolman</a> server. The spool is recognised by its NFC tag; spools without a tag are picked from a list. A new spool can be created right on the scale, based on a similar one, with the mass taken from the weighing. Without Wi-Fi, weighings wait and are sent later. Optional, needs Spoolman 0.27 or newer.</p>
+        <p data-l="pl">Naciskasz ZAPISZ, a ilość filamentu trafia na Twój serwer <a href="https://github.com/Donkie/Spoolman">Spoolman</a>. Szpulę rozpoznaje tag NFC, a szpulę bez taga wybierasz z listy. Nową utworzysz prosto na wadze, na podstawie podobnej, z masą z ważenia. Bez Wi-Fi ważenia czekają i wysyłają się później. Opcjonalne, wymaga Spoolmana 0.27 lub nowszego.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="screens">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-l="en">On the screen</div><div class="kicker" data-l="pl">Na ekranie</div>
+      <h2 data-l="en">Big numbers, few taps</h2>
+      <h2 data-l="pl">Duże cyfry, mało stukania</h2>
+    </div>
+    <div class="screens">
+      <figure class="shot reveal">
+        <div class="frame">
+          <img data-l="en" src="assets/screens/en/05_spool.png" alt="Spool screen" loading="lazy" width="800" height="480">
+          <img data-l="pl" src="assets/screens/pl/05_spool.png" alt="Ekran szpuli" loading="lazy" width="800" height="480">
+        </div>
+        <figcaption><b data-l="en">Spool</b><b data-l="pl">Szpula</b>
+          <span data-l="en">Everything the tag knows, next to what the scale measured.</span>
+          <span data-l="pl">Wszystko, co wie tag, obok tego, co zmierzyła waga.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <img data-l="en" src="assets/screens/en/08_history.png" alt="History screen" loading="lazy" width="800" height="480">
+          <img data-l="pl" src="assets/screens/pl/08_history.png" alt="Ekran historii" loading="lazy" width="800" height="480">
+        </div>
+        <figcaption><b data-l="en">History</b><b data-l="pl">Historia</b>
+          <span data-l="en">The last 20 weighings.</span>
+          <span data-l="pl">Ostatnie 20 ważeń.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <img data-l="en" src="assets/screens/en/03_wizard_ref.png" alt="Calibration wizard" loading="lazy" width="800" height="480">
+          <img data-l="pl" src="assets/screens/pl/03_wizard_ref.png" alt="Kreator kalibracji" loading="lazy" width="800" height="480">
+        </div>
+        <figcaption><b data-l="en">Calibration</b><b data-l="pl">Kalibracja</b>
+          <span data-l="en">A known weight from 10 to 5000 g.</span>
+          <span data-l="pl">Znany ciężarek od 10 do 5000 g.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <img data-l="en" src="assets/screens/en/11_spoolman_spool.png" alt="Spoolman" loading="lazy" width="800" height="480">
+          <img data-l="pl" src="assets/screens/pl/11_spoolman_spool.png" alt="Spoolman" loading="lazy" width="800" height="480">
+        </div>
+        <figcaption><b data-l="en">Spoolman</b><b data-l="pl">Spoolman</b>
+          <span data-l="en">The tag, Spoolman and the scale side by side.</span>
+          <span data-l="pl">Tag, Spoolman i waga obok siebie.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <img data-l="en" src="assets/screens/en/12_spoolman_confirm.png" alt="Check before saving" loading="lazy" width="800" height="480">
+          <img data-l="pl" src="assets/screens/pl/12_spoolman_confirm.png" alt="Sprawdzenie przed zapisem" loading="lazy" width="800" height="480">
+        </div>
+        <figcaption><b data-l="en">Check before saving</b><b data-l="pl">Sprawdzenie przed zapisem</b>
+          <span data-l="en">Name, current mass and mass after saving.</span>
+          <span data-l="pl">Nazwa, masa teraz i masa po zapisie.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <div class="frame">
+          <img data-l="en" src="assets/screens/en/13_spoolman_new.png" alt="New spool" loading="lazy" width="800" height="480">
+          <img data-l="pl" src="assets/screens/pl/13_spoolman_new.png" alt="Nowa szpula" loading="lazy" width="800" height="480">
+        </div>
+        <figcaption><b data-l="en">New spool</b><b data-l="pl">Nowa szpula</b>
+          <span data-l="en">Based on a similar one, with its own name and colour.</span>
+          <span data-l="pl">Na podstawie podobnej, z własną nazwą i kolorem.</span></figcaption>
+      </figure>
+    </div>
+    <p class="note" data-l="en">Screens are renders of the firmware interface; the device looks the same.</p>
+    <p class="note" data-l="pl">Ekrany to odwzorowanie interfejsu firmware; na urządzeniu wygląda to tak samo.</p>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-l="en">Hardware</div><div class="kicker" data-l="pl">Sprzęt</div>
+      <h2 data-l="en">Four modules and a few wires</h2>
+      <h2 data-l="pl">Cztery moduły i kilka przewodów</h2>
+      <p data-l="en">The display and the hub talk over three wires (TX, RX, GND) at 921600 bps.</p>
+      <p data-l="pl">Wyświetlacz i hub rozmawiają po trzech przewodach (TX, RX, GND) z prędkością 921600 bps.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card part reveal">
+        <span class="k" data-l="en">Display</span><span class="k" data-l="pl">Wyświetlacz</span>
+        <span class="v">VIEWE UEDX80480050E-WB-A</span>
+        <span class="s" data-l="en">ESP32-S3, 800×480, GT911 touch</span>
+        <span class="s" data-l="pl">ESP32-S3, 800×480, dotyk GT911</span>
+      </div>
+      <div class="card part reveal">
+        <span class="k">Hub</span>
+        <span class="v">WEMOS LOLIN32 Lite</span>
+        <span class="s">ESP32</span>
+      </div>
+      <div class="card part reveal">
+        <span class="k" data-l="en">Scale</span><span class="k" data-l="pl">Waga</span>
+        <span class="v">HX711</span>
+        <span class="s" data-l="en">+ load cell</span><span class="s" data-l="pl">+ belka tensometryczna</span>
+      </div>
+      <div class="card part reveal">
+        <span class="k">NFC</span>
+        <span class="v">PN5180</span>
+        <span class="s">ISO 15693</span>
+      </div>
+    </div>
+
+    <details class="wiring card reveal">
+      <summary><span data-l="en">Hub wiring (LOLIN32 Lite)</span><span data-l="pl">Połączenia huba (LOLIN32 Lite)</span></summary>
+      <div class="wiring-body">
+        <table>
+          <thead><tr>
+            <th><span data-l="en">Signal</span><span data-l="pl">Sygnał</span></th>
+            <th><span data-l="en">Hub GPIO</span><span data-l="pl">GPIO huba</span></th>
+            <th><span data-l="en">To</span><span data-l="pl">Dokąd</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>UART TX</td><td>17</td><td><span data-l="en">display RX (GPIO18)</span><span data-l="pl">RX wyświetlacza (GPIO18)</span></td></tr>
+            <tr><td>UART RX</td><td>16</td><td><span data-l="en">display TX (GPIO17)</span><span data-l="pl">TX wyświetlacza (GPIO17)</span></td></tr>
+            <tr><td>GND</td><td>GND</td><td><span data-l="en">display GND</span><span data-l="pl">GND wyświetlacza</span></td></tr>
+            <tr><td>PN5180 SCK / MOSI / MISO</td><td>18 / 23 / 19</td><td></td></tr>
+            <tr><td>PN5180 NSS / BUSY / RST</td><td>5 / 4 / 13</td><td></td></tr>
+            <tr><td>HX711 DOUT / SCK</td><td>26 / 27</td><td></td></tr>
+          </tbody>
+        </table>
+        <div>
+          <img data-l="en" data-zoom src="assets/wiring-en.png" alt="PrintScale wiring diagram">
+          <img data-l="pl" data-zoom src="assets/wiring-pl.png" alt="Schemat połączeń PrintScale">
+          <p class="note" data-l="en">Click to enlarge. The full pin-by-pin description is in the manual.</p>
+          <p class="note" data-l="pl">Kliknij, aby powiększyć. Pełny opis pin po pinie jest w instrukcji.</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="card reveal" style="margin-top:24px">
+      <h3 data-l="en">Compact 3D-printed enclosure</h3><h3 data-l="pl">Kompaktowa obudowa z drukarki 3D</h3>
+      <p data-l="en" style="margin:6px 0 18px">150 × 157 × 113 mm. The spool stands in a cradle right on the load cell and the NFC reader sits in the rear fin. 7 printed parts (the print adapter is optional) in two variants – screws straight into the plastic, or heat-set inserts. The rear part comes in two versions, for an oval or a round USB-C socket. Print them for your own scale only.</p>
+      <p data-l="pl" style="margin:6px 0 18px">150 × 157 × 113 mm. Szpula stoi w kołysce prosto na belce, a czytnik NFC siedzi w tylnej płetwie. 7 drukowanych części (adapter do wydruków jest opcjonalny) w dwóch wariantach – śruby w plastik albo wtopki. Tył ma dwie wersje, pod owalne lub okrągłe gniazdo USB-C. Tylko do wydruku dla własnej wagi.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px">
+        <figure style="margin:0"><img data-zoom src="assets/hero_spool.jpg" alt="PrintScale with a spool / waga ze szpulą" loading="lazy" width="1200" height="960" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in"><figcaption><span data-l="en">Filament spools</span><span data-l="pl">Szpule filamentu</span></figcaption></figure>
+        <figure style="margin:0"><img data-zoom src="assets/hero_adapter.jpg" alt="PrintScale with the print adapter / waga z adapterem" loading="lazy" width="1200" height="960" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in"><figcaption><span data-l="en">Finished prints, with the adapter (up to 2 kg)</span><span data-l="pl">Gotowe wydruki – z adapterem (do 2 kg)</span></figcaption></figure>
+      </div>
+      <img data-zoom src="assets/stl-preview.png" alt="PrintScale enclosure parts / części obudowy" loading="lazy" width="1040" height="670" style="border-radius:12px;border:1px solid var(--line);cursor:zoom-in">
+      <p style="margin-top:16px"><a class="btn btn-dark" href="https://github.com/addiq/PrintScale/tree/main/STL"><span data-l="en">STL files</span><span data-l="pl">Pliki STL</span></a>
+        <a href="license.html" style="margin-left:14px;font-weight:800"><span data-l="en">License for print files</span><span data-l="pl">Licencja plików do druku</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-l="en">Installation</div><div class="kicker" data-l="pl">Instalacja</div>
+      <h2 data-l="en">No toolchain, just a browser</h2>
+      <h2 data-l="pl">Bez kompilowania – wystarczy przeglądarka</h2>
+      <p data-l="en">The first installation is done once, from Chrome or Edge on a computer. After that the scale updates itself.</p>
+      <p data-l="pl">Pierwszą instalację robisz raz, z Chrome lub Edge na komputerze. Potem waga aktualizuje się sama.</p>
+    </div>
+    <div class="steps">
+      <div class="card step reveal">
+        <h3 data-l="en">Open the installer</h3><h3 data-l="pl">Otwórz instalator</h3>
+        <p data-l="en">Chrome or Edge on a computer.</p><p data-l="pl">Chrome lub Edge na komputerze.</p>
+      </div>
+      <div class="card step reveal">
+        <h3 data-l="en">Flash the hub</h3><h3 data-l="pl">Wgraj hub</h3>
+        <p data-l="en">USB cable, "Install", tick "Erase device".</p><p data-l="pl">Kabel USB, „Install”, zaznacz „Erase device”.</p>
+      </div>
+      <div class="card step reveal">
+        <h3 data-l="en">Flash the display</h3><h3 data-l="pl">Wgraj wyświetlacz</h3>
+        <p data-l="en">The same for the display.</p><p data-l="pl">To samo dla wyświetlacza.</p>
+      </div>
+      <div class="card step reveal">
+        <h3 data-l="en">Calibrate</h3><h3 data-l="pl">Skalibruj</h3>
+        <p data-l="en">Pick Polski / English, follow the wizard, then set up Wi-Fi in Settings.</p>
+        <p data-l="pl">Wybierz Polski / English, przejdź kreator, potem ustaw Wi-Fi w Ustawieniach.</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <div>
+        <h3 data-l="en">Ready to install?</h3><h3 data-l="pl">Gotowy do instalacji?</h3>
+        <p data-l="en">No port in the browser? Install the CH340/CP210x driver (Windows) or hold BOOT and press RESET.</p>
+        <p data-l="pl">Brak portu w przeglądarce? Zainstaluj sterownik CH340/CP210x (Windows) albo trzymając BOOT naciśnij RESET.</p>
+      </div>
+      <a class="btn btn-primary" href="flash/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        <span data-l="en">Open the installer</span><span data-l="pl">Otwórz instalator</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-l="en">Using it</div><div class="kicker" data-l="pl">Na co dzień</div>
+      <h2 data-l="en">Updates, language and reset</h2>
+      <h2 data-l="pl">Aktualizacje, język i reset</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span data-l="en">How do updates work?</span><span data-l="pl">Jak działają aktualizacje?</span></summary>
+        <ul data-l="en">
+          <li>The scale checks once a week (Settings → Update → "Check automatically"). A new version shows a message and a ⬇ icon next to the clock.</li>
+          <li>Settings → Update → <b>Check</b> → <b>Update</b>. The hub is updated first (through the display), then the display. Do not power off during the update.</li>
+          <li>If a new version does not start properly, the device returns to the previous one and tells you so.</li>
+        </ul>
+        <ul data-l="pl">
+          <li>Waga sprawdza raz w tygodniu (Ustawienia → Aktualizacja → „Sprawdzaj automatycznie”). Nowa wersja = komunikat i ikona ⬇ obok zegara.</li>
+          <li>Ustawienia → Aktualizacja → <b>Sprawdź</b> → <b>Aktualizuj</b>. Najpierw hub (przez wyświetlacz), potem wyświetlacz. Nie wyłączaj zasilania w trakcie.</li>
+          <li>Jeśli nowa wersja nie ruszy poprawnie, urządzenie wróci do poprzedniej i o tym poinformuje.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span data-l="en">How do I change the language?</span><span data-l="pl">Jak zmienić język?</span></summary>
+        <p data-l="en">Settings → Display → "Język / Language", then restart the display (the scale offers it).</p>
+        <p data-l="pl">Ustawienia → Ekran → „Język / Language”, potem restart wyświetlacza (waga to zaproponuje).</p>
+      </details>
+      <details>
+        <summary><span data-l="en">How do I restore factory settings?</span><span data-l="pl">Jak przywrócić ustawienia fabryczne?</span></summary>
+        <p data-l="en">Settings → Information → "Restore factory settings" and type the code <b>2137</b>. Display settings and Wi-Fi are reset; the hub calibration, profiles and history stay.</p>
+        <p data-l="pl">Ustawienia → Informacje → „Przywróć ustawienia fabryczne” i przepisz kod <b>2137</b>. Ustawienia wyświetlacza i Wi-Fi wracają do fabrycznych; kalibracja huba, profile i historia zostają.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="docs">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="kicker" data-l="en">Documents</div><div class="kicker" data-l="pl">Dokumenty</div>
+      <h2 data-l="en">Manual, tutorial, files</h2>
+      <h2 data-l="pl">Instrukcja, tutorial, pliki</h2>
+    </div>
+    <!-- karty z site.json; poniżej zapas, gdy pliku nie da się wczytać -->
+    <div class="grid g3" id="doc-list">
+      <a class="card doc reveal" href="docs/PrintScale-manual-EN-v4.pdf">
+        <span class="t">User manual</span>
+        <p>Installation, calibration, daily use, troubleshooting.</p>
+        <span class="f">PDF · English</span>
+      </a>
+      <a class="card doc reveal" href="docs/PrintScale-instrukcja-PL-v4.pdf">
+        <span class="t">Instrukcja obsługi</span>
+        <p>Instalacja, kalibracja, codzienna praca, problemy.</p>
+        <span class="f">PDF · Polski</span>
+      </a>
+      <a class="card doc reveal" href="docs/printscale-tutorial.html">
+        <span class="t">Tutorial</span>
+        <p data-l="en">Building and setting up the scale, step by step.</p>
+        <p data-l="pl">Montaż i uruchomienie wagi krok po kroku.</p>
+        <span class="f">HTML · PL / EN</span>
+      </a>
+      <a class="card doc reveal" href="docs/PrintScale-assembly-EN.pdf">
+        <span class="t" data-l="en">Assembly guide</span><span class="t" data-l="pl">Instrukcja montażu (EN)</span>
+        <p data-l="en">Illustrated, printable, step by step.</p>
+        <p data-l="pl">Rysunkowa, do druku – po angielsku.</p>
+        <span class="f">PDF · English</span>
+      </a>
+      <a class="card doc reveal" href="docs/PrintScale-montaz-PL.pdf">
+        <span class="t" data-l="en">Assembly guide (Polish)</span><span class="t" data-l="pl">Instrukcja montażu</span>
+        <p data-l="en">Illustrated, printable, step by step – in Polish.</p>
+        <p data-l="pl">Rysunkowa, do druku, krok po kroku.</p>
+        <span class="f">PDF · Polski</span>
+      </a>
+      <a class="card doc reveal" href="https://github.com/addiq/PrintScale/tree/main/STL">
+        <span class="t" data-l="en">STL files</span><span class="t" data-l="pl">Pliki STL</span>
+        <p data-l="en">Enclosure for 3D printing, two variants: direct screws or heat-set inserts.</p>
+        <p data-l="pl">Obudowa do druku 3D w dwóch wariantach: na śruby albo na wkładki gwintowane.</p>
+        <span class="f" data-l="en">STL · personal use only</span><span class="f" data-l="pl">STL · tylko do użytku prywatnego</span>
+      </a>
+      <a class="card doc reveal" href="https://github.com/addiq/PrintScale">
+        <span class="t">GitHub</span>
+        <p data-l="en">Firmware files, OTA folder and the license.</p>
+        <p data-l="pl">Pliki firmware, folder OTA i licencja.</p>
+        <span class="f">github.com/addiq/PrintScale</span>
+      </a>
+    </div>
+    <p class="note" data-l="en"><b>License:</b> free for personal, non-commercial use. No selling, redistribution outside this repository or modification of the firmware. STL files: print them for your own scale only – no modifying, sharing or selling. <a href="license.html">Read the license</a>.</p>
+    <p class="note" data-l="pl"><b>Licencja:</b> darmowe do użytku prywatnego, niekomercyjnego. Bez sprzedaży, rozpowszechniania poza tym repozytorium i modyfikacji firmware. Pliki STL: wydruk tylko dla własnej wagi – bez modyfikowania, udostępniania i sprzedaży. <a href="license.html">Przeczytaj licencję</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Created by <b style="color:#fff">Colorful3DWorld</b> © 2026</div>
+    <div class="links">
+      <a href="https://colorful3dworld.web.app">colorful3dworld.web.app</a>
+      <a href="https://www.instagram.com/colorful3dworld/">Instagram @colorful3dworld</a>
+      <a href="mailto:colorful3dworld@gmail.com">colorful3dworld@gmail.com</a>
+      <a href="license.html"><span data-l="en">License</span><span data-l="pl">Licencja</span></a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-label="Image"><img alt=""></div>
+</body>
+</html>

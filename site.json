@@ -1,0 +1,68 @@
+{
+  "version": "1.1.3",
+  "docs": [
+    {
+      "title": "User manual",
+      "text": "Installation, calibration, daily use, troubleshooting.",
+      "label": "PDF · English",
+      "file": "docs/PrintScale-manual-EN-v4.pdf"
+    },
+    {
+      "title": "Instrukcja obsługi",
+      "text": "Instalacja, kalibracja, codzienna praca, problemy.",
+      "label": "PDF · Polski",
+      "file": "docs/PrintScale-instrukcja-PL-v4.pdf"
+    },
+    {
+      "title": "Tutorial",
+      "text": {
+        "en": "Building and setting up the scale, step by step.",
+        "pl": "Montaż i uruchomienie wagi krok po kroku."
+      },
+      "label": "HTML · PL / EN",
+      "file": "docs/printscale-tutorial.html"
+    },
+    {
+      "title": {
+        "en": "Assembly guide",
+        "pl": "Instrukcja montażu"
+      },
+      "text": {
+        "en": "Illustrated, printable, step by step.",
+        "pl": "Rysunkowa, do druku, krok po kroku."
+      },
+      "label": "PDF · English",
+      "file": "docs/PrintScale-assembly-EN.pdf"
+    },
+    {
+      "title": "Instrukcja montażu (PDF)",
+      "text": "Rysunkowa, do druku, krok po kroku.",
+      "label": "PDF · Polski",
+      "file": "docs/PrintScale-montaz-PL.pdf"
+    },
+    {
+      "title": {
+        "en": "STL files",
+        "pl": "Pliki STL"
+      },
+      "text": {
+        "en": "Enclosure for 3D printing, two variants: direct screws or heat-set inserts.",
+        "pl": "Obudowa do druku 3D w dwóch wariantach: na śruby albo na wkładki gwintowane."
+      },
+      "label": {
+        "en": "STL · personal use only",
+        "pl": "STL · tylko do użytku prywatnego"
+      },
+      "file": "https://github.com/addiq/PrintScale/tree/main/STL"
+    },
+    {
+      "title": "GitHub",
+      "text": {
+        "en": "Firmware files, OTA folder and the license.",
+        "pl": "Pliki firmware, folder OTA i licencja."
+      },
+      "label": "github.com/addiq/PrintScale",
+      "file": "https://github.com/addiq/PrintScale"
+    }
+  ]
+}

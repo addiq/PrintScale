@@ -1,0 +1,16 @@
+{
+  "name": "PrintScale – hub",
+  "version": "1.1.3",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "printscale-hub-1.1.3-full.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

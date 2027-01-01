@@ -1,0 +1,40 @@
+# Sprawdza site.json po każdej zmianie. Czerwony krzyżyk przy commicie = błąd w pliku
+# (strona pokazuje wtedy wartości zapasowe z HTML, dopóki go nie poprawisz).
+name: Sprawdź site.json
+
+on:
+  push:
+    paths: ["site.json", ".github/workflows/check-site.yml"]
+  pull_request:
+    paths: ["site.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poprawny JSON i wymagane pola
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          try:
+              s = json.load(open("site.json", encoding="utf-8"))
+          except json.JSONDecodeError as e:
+              sys.exit(f"::error file=site.json,line={e.lineno},col={e.colno}::Błąd składni JSON: {e.msg}")
+          err = []
+          if not isinstance(s.get("version"), str) or not s["version"]:
+              err.append('brak "version" (napis, np. "1.1.3")')
+          for i, d in enumerate(s.get("docs", []), 1):
+              for k in ("title", "file"):
+                  if not d.get(k):
+                      err.append(f'dokument {i}: brak "{k}"')
+              f = d.get("file", "")
+              if f and not f.startswith(("http://", "https://")) and not os.path.exists(f):
+                  err.append(f'dokument {i}: nie ma pliku {f}')
+          for e in err:
+              print(f"::error file=site.json::{e}")
+          sys.exit(1 if err else 0)
+          PY

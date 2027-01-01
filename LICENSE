@@ -1,0 +1,57 @@
+PrintScale License
+Version 1.1, 26 December 2026
+Copyright (c) 2026 Colorful3DWorld (colorful3dworld@gmail.com). All rights reserved.
+
+This repository contains compiled firmware ("the Firmware") for the PrintScale
+filament spool scale, together with documentation, images and the website
+published at https://addiq.github.io/PrintScale/ ("the Materials"), and 3D print
+files such as STL files in the STL folder ("the Print Files"). The source
+code of the Firmware is not published. A Polish translation of this license is
+in LICENCJA.md; if the two versions differ, this English version prevails.
+
+1. Permission. You may download, install and use the Firmware free of charge on
+   devices you own, for personal and non-commercial purposes, including updating
+   it through the built-in update function.
+
+2. Restrictions. Without prior written permission of the author you may not:
+   a) sell the Firmware, or devices with the Firmware installed, or offer it as
+      part of a paid product or service;
+   b) redistribute the Firmware files outside this repository (linking to this
+      repository is welcome);
+   c) modify, decompile, disassemble or reverse engineer the Firmware, except
+      where such restriction is not permitted by applicable law;
+   d) remove or change author information shown by the Firmware.
+
+3. Documentation and website. You may read, download and print the Materials
+   for your own personal use and share links to them. You may not republish,
+   sell or use the Materials (texts, manuals, diagrams, screenshots, logo) in
+   other publications or products without prior written permission of the
+   author. The Colorful3DWorld name and logo may not be used to suggest that
+   another product or service comes from or is endorsed by the author.
+
+4. 3D print files. The Print Files are the property of the author. You may
+   download them and print parts from them for building your own PrintScale, for
+   personal and non-commercial purposes. Without prior written permission of the
+   author you may not:
+   a) modify or remix the Print Files or publish derived files;
+   b) publish, upload or share the Print Files anywhere else, including 3D model
+      sites, or otherwise distribute them (linking to this repository is welcome);
+   c) sell the Print Files or parts printed from them.
+
+5. Third-party components. The Firmware includes open-source components (among
+   others ESP-IDF, FreeRTOS, LVGL, mbedTLS) used under their own licenses. Their
+   license terms are not limited by this document.
+
+6. No warranty. The Firmware, the Materials and the Print Files are provided "as is", without
+   warranty of any kind. The author is not liable for any damage, including
+   damage to hardware, data or printed material, resulting from their use. You
+   build and use the device at your own risk; it is not a legal-for-trade scale.
+
+7. Termination. This permission ends automatically if you break these terms.
+
+8. Changes. The author may publish a new version of this license in this
+   repository. Firmware versions released earlier remain available under the
+   license version they were released with.
+
+For commercial use or other questions: colorful3dworld@gmail.com
+Instagram: @colorful3dworld
